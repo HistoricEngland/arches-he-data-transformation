@@ -1,8 +1,9 @@
-FROM python:3.11.8
+FROM python:3.11.8 AS base
 USER root
 
 ## Build Args
 ARG PROJ_NAME=project
+ARG PROJ_REPO_NAME=arches-he-data-transformation
 ARG ARCHES_PATH=./arches
 ARG DOCKER_PATH=./docker
 
@@ -79,7 +80,7 @@ RUN chmod +x ${ARCHES_ROOT}/arches/install/arches_admin.py
 RUN pip install --upgrade pip setuptools wheel
 
 # Install project
-COPY ./${PROJ_NAME} ${APP_ROOT}
+COPY ./${PROJ_REPO_NAME} ${APP_ROOT}
 WORKDIR ${APP_ROOT}
 RUN pip install -e '.[dev]'
 
