@@ -1,6 +1,8 @@
 {
     "project_name": "arches_he_data_transformation",
-    "project_name_url_safe": "archeshedatatransformation",
+    "project_name_url_safe": "arches-he-data-transformation",
+    "project_repo_directory": "arches-he-data-transformation",
+    "project-hash": "60456",
     "arches_version": "7.6",
     "arches_repo_organization": "archesproject",
     "arches_repo_branch": "stable/7.6.28"
