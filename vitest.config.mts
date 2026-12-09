@@ -4,10 +4,10 @@ import vue from "@vitejs/plugin-vue";
 
 import { defineConfig } from 'vitest/config';
 
-import type { VitestUserConfig } from 'vitest/config';
+import type { ViteUserConfig } from 'vitest/config';
 
 
-function generateConfig(): Promise<VitestUserConfig> {
+function generateConfig(): Promise<ViteUserConfig> {
     return new Promise((resolve, reject) => {
         const exclude = [
             '**/node_modules/**',
