@@ -1,14 +1,14 @@
 
 services:
-    archeshedatatransformation:
-      container_name: archeshedatatransformation
+    arches-he-data-transformation-60456:
+      container_name: arches-he-data-transformation-60456
       image: he/arches_he_data_transformation:dev_build
       build:
         args:
           - "PROJ_NAME=arches_he_data_transformation"
-          - "DOCKER_PATH=./arches_he_data_transformation/.ac_arches_he_data_transformation/docker"
+          - "DOCKER_PATH=./arches-he-data-transformation/.ac_arches_he_data_transformation/docker"
         context: ../..
-        dockerfile: ./arches_he_data_transformation/.ac_arches_he_data_transformation/Dockerfile
+        dockerfile: ./arches-he-data-transformation/.ac_arches_he_data_transformation/Dockerfile
       command: create_project
       volumes:
         - ../..:/web_root

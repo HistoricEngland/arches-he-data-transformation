@@ -1,8 +1,9 @@
-FROM python:3.11.8
+FROM python:3.11.8 AS base
 USER root
 
 ## Build Args
 ARG PROJ_NAME=project
+ARG PROJ_REPO_NAME=arches-he-data-transformation
 ARG ARCHES_PATH=./arches
 ARG DOCKER_PATH=./docker
 
@@ -16,7 +17,7 @@ ENV DATA_ROOT=${APP_ROOT}_data
 ENV ARCHES_ROOT=${WEB_ROOT}/arches
 ENV WHEELS=/wheels
 ENV PYTHONUNBUFFERED=1
-ENV NODE_VERSION 20.14.0
+ENV NODE_VERSION 26.14.0
 
 RUN apt-get update && apt-get install -y make software-properties-common
 
@@ -79,7 +80,7 @@ RUN chmod +x ${ARCHES_ROOT}/arches/install/arches_admin.py
 RUN pip install --upgrade pip setuptools wheel
 
 # Install project
-COPY ./${PROJ_NAME} ${APP_ROOT}
+COPY ./${PROJ_REPO_NAME} ${APP_ROOT}
 WORKDIR ${APP_ROOT}
 RUN pip install -e '.[dev]'
 
