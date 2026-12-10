@@ -25,10 +25,10 @@ services:
       tty: true
     
     ## - possible 
-    #archeshedatatransformation-bash:
+    #arches-he-data-transformation-bash:
     #  profiles:
     #    - livereload
-    #  container_name: archeshedatatransformation-bash
+    #  container_name: arches-he-data-transformation-bash
     #  image: he/arches_he_data_transformation-60456:dev_build
     #  command: ["bash"]
     #  volumes:
@@ -42,14 +42,14 @@ services:
     #  ports:
     #    - 35729:35729      
     #  depends_on:
-    #      - archeshedatatransformation
+    #      - arches-he-data-transformation-60456
     #  stdin_open: true
     #  tty: true
 
-    archeshedatatransformation-livereload:
+    arches-he-data-transformation-60456-livereload:
       profiles:
         - livereload
-      container_name: archeshedatatransformation-livereload
+      container_name: arches-he-data-transformation-60456-livereload
       image: he/arches_he_data_transformation-60456:dev_build
       command: run_livereload
       volumes:
@@ -64,8 +64,8 @@ services:
       stdin_open: true
       tty: true
     
-    archeshedatatransformation-webpack:
-      container_name: archeshedatatransformation-webpack
+    arches-he-data-transformation-60456-webpack:
+      container_name: arches-he-data-transformation-60456-webpack
       image: he/arches_he_data_transformation-60456:dev_build
       command: run_webpack
       volumes:
