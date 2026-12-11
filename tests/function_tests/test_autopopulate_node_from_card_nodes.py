@@ -259,6 +259,22 @@ class AutopopulateNodeFromCardNodesTests(BaseAutopopulateFunctionTestCase):
         self.assertIn("Existing Name", values)
         self.assertNotIn("Jane Doe", values)
 
+    def test_autopopulate_populates_empty_localized_target_when_overwrite_disabled(self):
+        """
+        An Arches localized string with empty values in every language is empty,
+        even though its raw tile data is a non-empty dictionary.
+        """
+        tile = self._make_tile(first_name="Jane", last_name="Doe")
+        tile.data[FULL_NAME_NODE_ID] = {
+            "en": {"value": "", "direction": "ltr"},
+            "fr": {"value": "", "direction": "ltr"},
+        }
+        func = AutopopulateNodeFromCardNodes(config=FUNCTION_CONFIG_OVERWRITE_FALSE)
+
+        func.save(tile=tile, request=self.request)
+
+        self.assertIn("Jane Doe", self._full_name_text_values(tile))
+
     def test_autopopulate_overwrites_existing_value_when_enabled(self):
         """
         With ``overwrite=True``, an existing target value must be replaced by

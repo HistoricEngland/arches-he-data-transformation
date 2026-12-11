@@ -3,18 +3,17 @@
 
     <!-- ko if: alert() -->
     <div>
-        <div data-bind="visible: alert().active" style="display: none ; height: 100px;" class="relative" role="alert" aria-live="assertive">
-            <div id="card-alert-panel" data-bind="css: 'ep-form-alert ' + (alert() ? alert().type() : '')">
+        <div data-bind="visible: alert().active" style="display: none;" class="relative" role="alert" aria-live="assertive">
+            <div id="card-alert-panel" data-bind="css: 'ep-form-alert ' + (alert() ? alert().type() : '')" style="position: relative; height: auto; min-height: 100px; overflow: visible;">
                 <h4 class="ep-form-alert-title" data-bind="text: alert().title"></h4>
                 <p class="ep-form-alert-text" data-bind="html: alert().text"></p>
 
-                <div class="ep-form-alert-default-dismiss">
-                    <button class="fa fa-times-circle ep-form-alert-close-btn" data-bind="click: alert().close" aria-label="{% trans 'Close message' %}"></button>
-                </div>
-
                 <div class="ep-form-alert-buttons">
                     <!-- ko if: alert().cancel -->
-                    <button class="btn btn-sm btn-danger btn-labeled" data-bind="click: alert().cancel"><i class="fa fa-times" aria-hidden="true"></i> {% trans "Cancel" %}</button>
+                    <button class="btn btn-sm btn-primary btn-labeled" data-bind="click: alert().cancel"><i class="fa fa-times" aria-hidden="true"></i> {% trans "Cancel" %}</button>
+                    <!-- /ko -->
+                    <!-- ko if: !alert().cancel -->
+                    <button type="button" class="btn btn-sm btn-primary btn-labeled" data-bind="click: alert().close"><i class="fa fa-times" aria-hidden="true"></i> {% trans "Cancel" %}</button>
                     <!-- /ko -->
                     <!-- ko if: alert().ok -->
                     <button class="btn btn-sm btn-primary btn-labeled" data-bind="click: alert().ok"><i class="fa fa-check" aria-hidden="true"></i> {% trans "OK" %}</button>

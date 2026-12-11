@@ -74,20 +74,20 @@ class AutopopulateNodeFromCardNodes(BaseFunction):
 
                     try:
                         if node_to_populate in tile.data:
+                            target_value = tile.data[node_to_populate]
+                            target_is_empty = (
+                                target_value is None or target_value == ""
+                            )
+                            if isinstance(target_value, dict):
+                                target_is_empty = not any(
+                                    language_value.get("value")
+                                    for language_value in target_value.values()
+                                    if isinstance(language_value, dict)
+                                )
 
-                            if (
-                                tile.data[node_to_populate] != None
-                                and tile.data[node_to_populate] != ""
-                            ):
-
-                                if autopopulate_overwrite != False:
-                                    write_to_node = True
-
-                                else:
-                                    write_to_node = False
-
-                            else:
-                                write_to_node = True
+                            write_to_node = (
+                                autopopulate_overwrite != False or target_is_empty
+                            )
 
                         else:
                             tile.data[node_to_populate] = ""
