@@ -259,7 +259,9 @@ class AutopopulateNodeFromCardNodesTests(BaseAutopopulateFunctionTestCase):
         self.assertIn("Existing Name", values)
         self.assertNotIn("Jane Doe", values)
 
-    def test_autopopulate_populates_empty_localized_target_when_overwrite_disabled(self):
+    def test_autopopulate_populates_empty_localized_target_when_overwrite_disabled(
+        self,
+    ):
         """
         An Arches localized string with empty values in every language is empty,
         even though its raw tile data is a non-empty dictionary.

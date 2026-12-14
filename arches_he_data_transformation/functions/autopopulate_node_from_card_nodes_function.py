@@ -75,9 +75,7 @@ class AutopopulateNodeFromCardNodes(BaseFunction):
                     try:
                         if node_to_populate in tile.data:
                             target_value = tile.data[node_to_populate]
-                            target_is_empty = (
-                                target_value is None or target_value == ""
-                            )
+                            target_is_empty = target_value is None or target_value == ""
                             if isinstance(target_value, dict):
                                 target_is_empty = not any(
                                     language_value.get("value")
