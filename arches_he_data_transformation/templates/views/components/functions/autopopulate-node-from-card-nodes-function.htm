@@ -4,7 +4,7 @@
     <!-- ko if: alert() -->
     <div>
         <div data-bind="visible: alert().active" style="display: none;" class="relative" role="alert" aria-live="assertive">
-            <div id="card-alert-panel" data-bind="css: 'ep-form-alert ' + (alert() ? alert().type() : '')" style="position: relative; height: auto; min-height: 100px; overflow: visible;">
+            <div id="card-alert-panel" data-bind="css: 'ep-form-alert autopop-panel ' + (alert() ? alert().type() : '')">
                 <h4 class="ep-form-alert-title" data-bind="text: alert().title"></h4>
                 <p class="ep-form-alert-text" data-bind="html: alert().text"></p>
 
