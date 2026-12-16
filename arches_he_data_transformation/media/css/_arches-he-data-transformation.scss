@@ -15,6 +15,13 @@
 
 //Start - Autopopulate node from card nodes function
 
+.autopop-panel {
+    position: relative;
+    height: auto;
+    min-height: 100px;
+    overflow: visible;
+}
+
 table.table.table-striped.table-bordered.dataTable thead th {
     vertical-align: top;
     text-align: center;
